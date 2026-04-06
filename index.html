@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Rujukan Rawat Inap Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-hospital"></i> Rujukan Rawat Inap Online</h1>
+                <p>Antar Klinik - Cepat & Aman</p>
+            </div>
+        </header>
+
+        <!-- Form Utama -->
+        <form id="rujukanForm" class="form-container">
+            <!-- Data Pasien -->
+            <div class="section">
+                <h2><i class="fas fa-user-injured"></i> Data Pasien</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nama Lengkap *</label>
+                        <input type="text" id="namaPasien" required>
+                    </div>
+                    <div class="form-group">
+                        <label>NIK/KTP *</label>
+                        <input type="text" id="nik" required maxlength="16">
+                    </div>
+                    <div class="form-group">
+                        <label>Umur</label>
+                        <input type="number" id="umur" min="0" max="120">
+                    </div>
+                    <div class="form-group">
+                        <label>Jenis Kelamin</label>
+                        <select id="jenisKelamin">
+                            <option value="">Pilih</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Alamat</label>
+                        <textarea id="alamat" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>No. HP Pasien/Keluarga *</label>
+                        <input type="tel" id="noHp" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Klinik Asal -->
+            <div class="section">
+                <h2><i class="fas fa-clinic-medical"></i> Klinik/Dokter Asal</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nama Klinik *</label>
+                        <input type="text" id="klinikAsal" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Dokter *</label>
+                        <input type="text" id="dokterAsal" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Spesialis</label>
+                        <input type="text" id="spesialisAsal">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Catatan Klinik Asal</label>
+                        <textarea id="catatanAsal" rows="3" placeholder="Diagnosis awal, terapi yang diberikan, dll"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Rujukan -->
+            <div class="section">
+                <h2><i class="fas fa-arrow-right"></i> Data Rujukan</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Rumah Sakit Tujuan *</label>
+                        <select id="rsTujuan" required>
+                            <option value="">Pilih RS</option>
+                            <option value="RSCM">RS Cipto Mangunkusumo</option>
+                            <option value="RSHS">RS Hasan Sadikin</option>
+                            <option value="RSUP Fatmawati">RSUP Fatmawati</option>
+                            <option value="RS Sardjito">RS Sardjito</option>
+                            <option value="Lainnya">Lainnya...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Spesialis Tujuan *</label>
+                        <input type="text" id="spesialisTujuan" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Rujukan *</label>
+                        <input type="date" id="tglRujukan" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Alasan Rujukan *</label>
+                        <textarea id="alasanRujukan" rows="3" required placeholder="Penjelasan lengkap alasan rujukan..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lampiran -->
+            <div class="section">
+                <h2><i class="fas fa-paperclip"></i> Lampiran (Opsional)</h2>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Upload File (PDF, JPG, PNG)</label>
+                        <input type="file" id="lampiran" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                        <small>Max 5MB per file</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Action -->
+            <div class="form-actions">
+                <button type="button" id="previewBtn" class="btn btn-secondary">
+                    <i class="fas fa-eye"></i> Preview
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i> Kirim via WhatsApp
+                </button>
+            </div>
+        </form>
+
+        <!-- Modal Preview -->
+        <div id="previewModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2><i class="fas fa-file-alt"></i> Preview Rujukan</h2>
+                <div id="previewContent"></div>
+                <div class="modal-actions">
+                    <button id="sendWA" class="btn btn-primary">Kirim WhatsApp</button>
+                    <button id="editBtn" class="btn btn-secondary">Edit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
