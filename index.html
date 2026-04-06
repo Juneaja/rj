@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Rujukan Rawat Inap Online</title>
+    <title>Sistem Rujukan Rawat Inap Sartika</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -12,7 +12,7 @@
         <!-- Header -->
         <header class="header">
             <div class="header-content">
-                <h1><i class="fas fa-hospital"></i> Rujukan Rawat Inap Online</h1>
+                <h1><i class="fas fa-hospital"></i> Rujukan Rawat Inap Sartika</h1>
                 <p>Antar Klinik - Cepat & Aman</p>
             </div>
         </header>
@@ -67,11 +67,11 @@
                         <input type="text" id="dokterAsal" required>
                     </div>
                     <div class="form-group">
-                        <label>Spesialis</label>
+                        <label>Dokter?</label>
                         <input type="text" id="spesialisAsal">
                     </div>
                     <div class="form-group full-width">
-                        <label>Catatan Klinik Asal</label>
+                        <label>Catatan Medis Klinik Asal</label>
                         <textarea id="catatanAsal" rows="3" placeholder="Diagnosis awal, terapi yang diberikan, dll"></textarea>
                     </div>
                 </div>
@@ -82,18 +82,15 @@
                 <h2><i class="fas fa-arrow-right"></i> Data Rujukan</h2>
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Rumah Sakit Tujuan *</label>
+                        <label>Klinik Tujuan *</label>
                         <select id="rsTujuan" required>
-                            <option value="">Pilih RS</option>
-                            <option value="RSCM">RS Cipto Mangunkusumo</option>
-                            <option value="RSHS">RS Hasan Sadikin</option>
-                            <option value="RSUP Fatmawati">RSUP Fatmawati</option>
-                            <option value="RS Sardjito">RS Sardjito</option>
+                            <option value="">Pilih klinik</option>
+                            <option value="RSCM">Klinik RI Sartika Lamongan</option>
                             <option value="Lainnya">Lainnya...</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Spesialis Tujuan *</label>
+                        <label>Dokter Tujuan *</label>
                         <input type="text" id="spesialisTujuan" required>
                     </div>
                     <div class="form-group">
